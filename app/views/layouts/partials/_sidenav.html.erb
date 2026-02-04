@@ -1,0 +1,56 @@
+<!-- Start Sidebar -->
+<aside class="app-menu" id="app-menu">
+  <!-- Sidenav Menu Brand Logo -->
+  <a class="logo-box sticky top-0 flex min-h-topbar-height items-center justify-start px-6 backdrop-blur-xs" href='<%= url_for(:controller => 'accounts', :action => 'index') %>'>
+    <!-- Light Brand Logo -->
+    <div class="logo-light">
+      <%# <img alt="Light logo" class="logo-lg h-6" src="<%= vite_asset_path 'images/logo-light.png' %>"/>
+      <%# <img alt="Small logo" class="logo-sm h-6" src="<%= vite_asset_path 'images/logo-sm.png' %>"/>     </div>
+    <!-- Dark Brand Logo -->
+    <div class="logo-dark">
+      <%# <img alt="Dark logo" class="logo-lg h-6" src="<%= vite_asset_path 'images/logo-dark.png' %>"/> 
+      <%# <img alt="Small logo" class="logo-sm h-6" src="<%= vite_asset_path 'images/logo-sm.png' %>"/> 
+      <p>
+        <span class="text-white">Bills App</span></p>
+    </div>
+  </a>
+  <!-- Sidenav Menu Toggle Button -->
+  <div class="absolute top-0 end-5 flex h-topbar items-center justify">
+    <button class="" id="button-hover-toggle">
+      <i class="iconify tabler--circle size-5"></i>
+    </button>
+  </div>
+  <!-- Sidenav Menu Item Link -->
+  <div class="relative min-h-0 flex-grow">
+    <div class="size-full" data-simplebar="">
+      <ul class="side-nav p-3">
+        <li class="menu-title">
+          <%# <span>Overview</span> %>
+        </li>
+        <li class="menu-item ">
+          <a class="menu-link" href="javascript:void(0)">
+            <span class="menu-icon"><i data-lucide="monitor-dot"></i></span>
+            <span class="menu-text"> Dashboards </span>
+            <span class="menu-arrow"></span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a class="menu-link" href="javascript:void(0)">
+            <span class="menu-icon"><i data-lucide="vault"></i></span>
+            <span class="menu-text"> Accounts </span>
+            <span class="menu-arrow"></span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a class="menu-link" href="javascript:void(0)">
+            <span class="menu-icon"><i data-lucide="calendar-sync"></i></span>
+            <span class="menu-text"> Bills </span>
+            <span class="menu-arrow"></span>
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+<!-- End Sidebar -->

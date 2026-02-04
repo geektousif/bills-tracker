@@ -1,0 +1,67 @@
+<%= form_with(model: bill, class: "contents") do |form| %>
+  <% if bill.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
+      <h2><%= pluralize(bill.errors.count, "error") %> prohibited this bill from being saved:</h2>
+      <ul class="list-disc ml-6">
+        <% bill.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div class="my-5">
+    <%= form.label :name %>
+    <%= form.text_field :name, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bill.errors[:name].none?, "border-red-400 focus:outline-red-600": bill.errors[:name].any?}] %>
+  </div>
+  <div class="my-5">
+    <%= form.label :amount %>
+    <%= form.text_field :amount, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bill.errors[:amount].none?, "border-red-400 focus:outline-red-600": bill.errors[:amount].any?}] %>
+  </div>
+  <div class="my-5">
+    <%= form.label :frequency %>
+    <%= form.text_field :frequency, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bill.errors[:frequency].none?, "border-red-400 focus:outline-red-600": bill.errors[:frequency].any?}] %>
+  </div>
+  <div class="my-5">
+    <%= form.label :due_date_of_month %>
+    <%= form.number_field :due_date_of_month, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bill.errors[:due_date_of_month].none?, "border-red-400 focus:outline-red-600": bill.errors[:due_date_of_month].any?}] %>
+  </div>
+  <div class="my-5">
+    <%= form.label :start_date %>
+    <%= form.date_field :start_date, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bill.errors[:start_date].none?, "border-red-400 focus:outline-red-600": bill.errors[:start_date].any?}] %>
+  </div>
+  <div class="my-5">
+    <%= form.label :end_date %>
+    <%= form.date_field :end_date, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bill.errors[:end_date].none?, "border-red-400 focus:outline-red-600": bill.errors[:end_date].any?}] %>
+  </div>
+  <div class="my-5 flex items-center gap-2">
+    <%= form.label :is_auto_debit %>
+    <%= form.checkbox :is_auto_debit, class: ["block shadow-sm rounded-md border order-first h-5 w-5", {"border-gray-400 focus:outline-blue-600": bill.errors[:is_auto_debit].none?, "border-red-400 focus:outline-red-600": bill.errors[:is_auto_debit].any?}] %>
+  </div>
+  <div class="my-5">
+    <%= form.label :is_active %>
+    <%= form.text_field :is_active, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bill.errors[:is_active].none?, "border-red-400 focus:outline-red-600": bill.errors[:is_active].any?}] %>
+  </div>
+  <div class="my-5">
+    <%= form.label :account %>
+    <%# <%= form.collection_select :account, @accounts, :id, :nickname, prompt: "Choose Account", class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bill.errors[:account].none?, "border-red-400 focus:outline-red-600": bill.errors[:account].any?}] %> %>
+    <%= form.collection_select :account,
+    @accounts,
+    :id,
+    :nickname,
+    { prompt: "Choose Account" },
+    class: "block shadow-sm rounded-md border border-gray-400 px-3 py-2 mt-2 w-full" %>
+  </div>
+  <div class="my-5">
+    <%= form.label :bill_type %>
+    <%# <%= form.collection_select :bill_type, @bill_types, :id, :name, prompt: "Choose Bill Type", class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bill.errors[:bill_type].none?, "border-red-400 focus:outline-red-600": bill.errors[:bill_type].any?}] %> %>
+    <%= form.collection_select :bill_type,
+    @bill_types,
+    :id,
+    :name,
+    { prompt: "Choose Bill Type" },
+    class: "block shadow-sm rounded-md border border-gray-400 px-3 py-2 mt-2 w-full" %>
+  </div>
+  <div class="inline">
+    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+  </div>
+<% end %>

@@ -1,0 +1,18 @@
+<div id="<%= dom_id account %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div>
+    <strong class="block font-medium mb-1">Nickname:</strong>
+    <%= account.nickname %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Bank name:</strong>
+    <%= account.bank_name %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Account type:</strong>
+    <%= account.account_type %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Is active:</strong>
+    <%= account.is_active? ? "Yes" : "No" %>
+  </div>
+</div>

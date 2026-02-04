@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html <%= @html_attributes || "" %>>
+
+<head>
+  <%= csp_meta_tag %>
+  <%= csrf_meta_tags %>
+
+    <title><%= content_for(:title) || "Bills Tracker" %></title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Bills Tracker">
+<meta name="mobile-web-app-capable" content="yes">
+<!-- App favicon -->
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.png">
+<%= render 'layouts/partials/head_css' %>
+</head>
+<body <%= @body_attributes || "" %>>
+
+<div class="wrapper">
+      <div class="page-content">
+    <main>
+     
+        <%= yield %>
+
+      </main>
+  <%# <%= render "layouts/partials/footer" %>
+</div>
+</div>
+<%= yield :javascript %>
+</body>
+</html>

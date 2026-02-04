@@ -1,0 +1,25 @@
+<div id="<%= dom_id bill_type %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div class="card">
+    <div class="card-body">
+      <div class="mt-4 text-center text-default-500">
+        <h5 class="mb-1 text-base text-default-800 font-semibold">
+          <span><%= bill_type.name %></span></h5>
+        <%# <p class="text-sm text-default-500">No. of records in that type</p> %>
+      </div>
+      <div class="flex gap-2 mt-5">
+        <%# <a class="btn border-primary text-primary hover:bg-primary hover:text-white flex-grow" href='<%= url_for(:controller => 'apps', :action => 'chat') %>'>
+        <%# <i class="iconify lucide--messages-square"></i>
+        <span class="align-middle">Send Message</span>
+      </a> %>
+        <%= link_to edit_bill_type_path(bill_type), class:"flex btn border-primary text-primary hover:bg-primary hover:text-white flex-grow items-center gap-1.5 py-1.5 font-medium px-3 rounded" do %>
+          <i class="size-3" data-lucide="edit"></i>
+          <span class="align-middle">Edit</span>
+        <% end %>
+        <%= button_to  bill_type, method: :delete, class: "flex btn border-danger text-danger hover:bg-danger hover:text-white flex-grow items-center gap-1.5 py-1.5 font-medium px-3 rounded" , data: { turbo_confirm: "Are you sure?" } do %>
+          <i class="size-3" data-lucide="trash-2"></i>
+          <span class="align-middle">Delete</span>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

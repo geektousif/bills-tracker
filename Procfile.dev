@@ -1,0 +1,4 @@
+
+vite: bundle exec vite dev --force
+web: bin/rails s
+css: bin/rails tailwindcss:watch

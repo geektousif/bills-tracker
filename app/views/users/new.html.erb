@@ -1,0 +1,39 @@
+<% content_for :title, "New user" %>
+<div>
+  <%= form_with model: @user, local: true, data: {
+      controller: "password",
+      action: "submit->password#submit"
+    } do |f| %>
+    <p data-password-target="message"></p>
+    <div class="my-5">
+      <%= f.email_field :email_address,
+          required: true,
+          placeholder: "Enter your email address",
+          class: "block shadow-sm rounded-md border border-gray-400 px-3 py-2 w-full" %>
+    </div>
+    <div class="my-5">
+      <%= f.password_field :password,
+          required: true,
+          placeholder: "Enter your password",
+          data: {
+            password_target: "password",
+            action: "input->password#checkMatch"
+          },
+          class: "block shadow-sm rounded-md border border-gray-400 px-3 py-2 w-full" %>
+    </div>
+    <div class="my-5">
+      <%= f.password_field :password_confirmation,
+          required: true,
+          placeholder: "Confirm Password",
+          data: {
+            password_target: "passwordConfirmation",
+            action: "input->password#checkMatch"
+          },
+          class: "block shadow-sm rounded-md border border-gray-400 px-3 py-2 w-full" %>
+    </div>
+    <div class="sm:flex sm:items-center sm:gap-4">
+      <%= f.submit "Sign up",
+          class: "rounded-md px-3.5 py-2.5 bg-blue-600 text-white font-medium" %>
+    </div>
+  <% end %>
+</div>

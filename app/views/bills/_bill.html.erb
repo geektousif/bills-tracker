@@ -1,0 +1,42 @@
+<div id="<%= dom_id bill %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div>
+    <strong class="block font-medium mb-1">Name:</strong>
+    <%= bill.name %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Amount:</strong>
+    <%= bill.amount %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Frequency:</strong>
+    <%= bill.frequency %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Due date of month:</strong>
+    <%= bill.due_date_of_month %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Start date:</strong>
+    <%= bill.start_date %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">End date:</strong>
+    <%= bill.end_date %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Is auto debit:</strong>
+    <%= bill.is_auto_debit? ? "Yes" : "No" %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Is active:</strong>
+    <%= bill.is_active %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Account:</strong>
+    <%= bill.account_id %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Bill type:</strong>
+    <%= bill.bill_type_id %>
+  </div>
+</div>
